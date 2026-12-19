@@ -1,0 +1,6 @@
+streamlit
+plotly
+pypdf
+onnxruntime
+pypdfium2==5.15.2
+rapidocr==3.10.1
