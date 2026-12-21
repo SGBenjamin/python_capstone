@@ -1,8 +1,7 @@
 Monthly Finance Dashboard
 
-The app reads UOB passbook statement PDFs with debit-card transactions and has
-experimental support for scanned DBS statements using local OCR. OCR runs on your
-computer; the statement is not sent to an online OCR service.
+This presentation proof of concept reads UOB passbook statement PDFs with
+debit-card transactions. It does not include OCR or support other bank formats.
 
 The UOB statement has transaction dates but no transaction times, so the app does
 not make up a time. The daily summary includes the weekday, transaction count, and
@@ -11,13 +10,7 @@ the right. Below them, a bar chart shows daily transaction values and a pie char
 shows weekly totals. Weeks run Monday to Sunday, and totals include this statement
 month only.
 
-For DBS, check every extracted transaction against the original PDF. Some OCR
-details may be missed. Transaction amount lines are used to keep wrapped
-descriptions together. If a transaction date cannot be read, the transaction stays
-in the detailed table but is left out of daily and weekly totals; the app shows a
-warning. The app highlights deposits only when the statement clearly shows a
-salary, deposit, incoming transfer, or credit. Transfers with an unclear direction
-are marked "Needs review" and are not assumed to be deposits.
+The UOB debit-card section lists expenses only and does not show deposits.
 
 Setup and run
 
@@ -30,12 +23,12 @@ The app files are in C:\pythoncourse\apps\python_capstone.
 2. In that activated Command Prompt, go to
    C:\pythoncourse\apps\python_capstone by typing:
    cd /d C:\pythoncourse\apps\python_capstone
-3. From C:\pythoncourse\apps\python_capstone, install the app and OCR packages
-   inside the active environment by typing:
+3. From C:\pythoncourse\apps\python_capstone, install the app packages inside
+   the active environment by typing:
    python -m pip install -r requirements.txt
 4. Start the app from C:\pythoncourse\apps\python_capstone by typing:
    python -m streamlit run app.py
 5. Open the local web address shown in Command Prompt, usually
    http://localhost:8501, in your browser.
-6. In the app, select UOB or DBS and upload the matching statement PDF from
-   C:\pythoncourse\apps\python_capstone.
+6. In the app, upload a UOB statement PDF from
+   C:\pythoncourse\apps\python_capstone, such as UOB_NOV2026.pdf.
